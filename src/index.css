@@ -1,0 +1,303 @@
+:root {
+  --blue: #1d4ed8;
+  --blue-light: #e8efff;
+  --grey: #f4f5f7;
+  --border: #d9dce1;
+  --text: #1f2937;
+
+  font-family: system-ui, sans-serif;
+  line-height: 1.5;
+  color: var(--text);
+  background: #ffffff;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+}
+
+a {
+  color: var(--blue);
+}
+
+:focus-visible {
+  outline: 3px solid var(--blue);
+  outline-offset: 2px;
+}
+
+.container {
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 0 16px;
+}
+
+.navbar {
+  background: var(--grey);
+  border-bottom: 1px solid var(--border);
+}
+
+.navbar-content {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding-top: 12px;
+  padding-bottom: 12px;
+}
+
+.brand {
+  font-size: 1.25rem;
+  font-weight: 700;
+}
+
+.navbar nav {
+  display: flex;
+  gap: 8px;
+}
+
+.navbar a {
+  padding: 6px 12px;
+  border-radius: 6px;
+  text-decoration: none;
+}
+
+/* NavLink adds the "active" class to the current page's link */
+.navbar a.active {
+  background: var(--blue-light);
+  font-weight: 600;
+  text-decoration: underline;
+}
+
+h1 {
+  font-size: 1.6rem;
+}
+
+h2 {
+  font-size: 1.2rem;
+}
+
+.card {
+  background: var(--grey);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 16px;
+}
+
+.balances {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(170px, 1fr));
+  gap: 12px;
+  padding: 0;
+  list-style: none;
+}
+
+.balances li {
+  display: flex;
+  flex-direction: column;
+}
+
+.member-name {
+  font-weight: 700;
+}
+
+.positive {
+  color: #166534;
+}
+
+.negative {
+  color: #b91c1c;
+}
+
+.neutral {
+  color: #4b5563;
+}
+
+.toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+
+.filter {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.total {
+  margin: 0;
+}
+
+.table-wrapper {
+  position: relative; /* keeps the hidden header text inside the scroll area */
+  overflow-x: auto;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+}
+
+table {
+  width: 100%;
+  min-width: 720px;
+  border-collapse: collapse;
+}
+
+th,
+td {
+  padding: 10px;
+  text-align: left;
+  border-bottom: 1px solid var(--border);
+}
+
+th {
+  background: var(--grey);
+}
+
+tbody tr:last-child td {
+  border-bottom: none;
+}
+
+.amount {
+  text-align: right;
+  white-space: nowrap;
+}
+
+.nowrap {
+  white-space: nowrap;
+}
+
+input,
+select,
+button {
+  font: inherit;
+}
+
+input[type='text'],
+input[type='date'],
+select {
+  min-height: 40px;
+  padding: 6px 10px;
+  color: inherit;
+  background: #ffffff;
+  border: 1px solid #6b7280;
+  border-radius: 6px;
+}
+
+input[aria-invalid='true'],
+select[aria-invalid='true'] {
+  border-color: #b91c1c;
+}
+
+.button {
+  min-height: 36px;
+  padding: 4px 14px;
+  background: #ffffff;
+  border: 1px solid #6b7280;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.button.primary {
+  color: #ffffff;
+  background: var(--blue);
+  border-color: var(--blue);
+}
+
+.button.danger {
+  color: #b91c1c;
+  border-color: #b91c1c;
+}
+
+.form {
+  max-width: 480px;
+  margin-bottom: 32px;
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  margin-bottom: 16px;
+}
+
+fieldset {
+  min-width: 0;
+  margin: 0 0 16px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+}
+
+legend {
+  font-weight: 600;
+}
+
+.split-types {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+  margin-bottom: 12px;
+}
+
+.choice {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.member-row {
+  min-height: 32px;
+  margin-bottom: 8px;
+}
+
+div.member-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 140px);
+  align-items: center;
+  gap: 4px 8px;
+}
+
+div.member-row input {
+  width: 100%;
+}
+
+div.member-row .error {
+  grid-column: 1 / -1;
+}
+
+.error {
+  margin: 0;
+  color: #b91c1c;
+  font-size: 0.9rem;
+}
+
+.actions {
+  display: flex;
+  gap: 8px;
+}
+
+.success {
+  padding: 10px 12px;
+  color: #14532d;
+  background: #dcfce7;
+  border-radius: 6px;
+}
+
+.empty {
+  text-align: center;
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
